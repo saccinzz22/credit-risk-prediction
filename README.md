@@ -1,5 +1,9 @@
 # Credit Risk Intelligence
 
+[Live app](https://credit-risk-prediction-s22.onrender.com) · [API reference](https://credit-risk-prediction-s22.onrender.com/docs) · [Health](https://credit-risk-prediction-s22.onrender.com/health)
+
+The free service sleeps when idle. Allow about a minute for the first request.
+
 **Explainable default prediction and risk assessment on a historical Taiwanese card portfolio.** This project traces a probability estimate from an immutable UCI workbook through CPU experiments, model selection, a versioned release and a live prediction API.
 
 On **4,500 held-out customers**, the frozen histogram gradient boosting model achieved **0.7835 ROC-AUC** (95% bootstrap interval 0.7665–0.7994), **0.5600 average precision** and **0.1343 Brier score**. Under the illustrative cost policy it caught **840 of 996 defaults**, with **1,676 false positives**. Those counts explain the practical consequence of the threshold better than a single accuracy figure.
