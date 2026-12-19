@@ -1,0 +1,18 @@
+{
+  "cost": {
+    "tn": 0,
+    "fp": 1,
+    "fn": 5,
+    "tp": 0
+  },
+  "folds": 5,
+  "split_sizes": {
+    "train": 21000,
+    "selection": 1500,
+    "calibration": 1500,
+    "policy": 1500,
+    "test": 4500
+  },
+  "customers": 30000,
+  "inputs": 19
+}

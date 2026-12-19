@@ -1,0 +1,31 @@
+seed: 42
+workers: 2
+raw: data/raw
+processed: data/processed
+artifacts: artifacts
+reports: reports
+tracking_uri: sqlite:///artifacts/tracking.db
+experiment: credit-risk-intelligence
+validation_fraction: 0.15
+test_fraction: 0.15
+modes:
+  quick: {folds: 3, trials: 5, timeout_seconds: 300}
+  full: {folds: 5, trials: 20, timeout_seconds: 1800}
+engineered: [false, true]
+imbalance: [none, balanced, over, under, smotenc, scale_pos_weight]
+calibration: [raw, sigmoid, isotonic]
+cost: {tn: 0, fp: 1, fn: 5, tp: 0}
+minimum_recall: 0.70
+risk_edges: [0.20, 0.50, 0.75]
+risk_labels: [Low, Moderate, High, Very high]
+bootstrap_samples: 500
+drift_psi: 0.20
+drift_ks: 0.10
+models:
+  dummy: {strategy: prior}
+  logistic: {C: 1.0, max_iter: 500}
+  tree: {max_depth: 5, min_samples_leaf: 35}
+  forest: {n_estimators: 90, max_depth: 10, min_samples_leaf: 12}
+  hist: {max_iter: 90, learning_rate: 0.06, max_leaf_nodes: 15, early_stopping: false}
+  xgb: {n_estimators: 95, max_depth: 3, learning_rate: 0.075, tree_method: hist, eval_metric: logloss}
+  lgbm: {n_estimators: 90, num_leaves: 15, learning_rate: 0.06, verbosity: -1}

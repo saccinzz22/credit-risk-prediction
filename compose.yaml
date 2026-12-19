@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    image: credit-risk-intelligence:local
+    environment:
+      CREDIT_MODEL: ${CREDIT_MODEL:-}
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    ports: ["127.0.0.1:8000:8000"]
+  frontend:
+    build: .
+    image: credit-risk-intelligence:local
+    command: ["streamlit","run","frontend/app.py","--server.address","0.0.0.0","--server.port","8501"]
+    environment:
+      CREDIT_API: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health',timeout=4)"]
+  tracking:
+    profiles: ["tracking"]
+    build: .
+    image: credit-risk-intelligence:local
+    user: "${LOCAL_UID:-10001}:${LOCAL_GID:-10001}"
+    command: ["mlflow","ui","--workers","1","--backend-store-uri","sqlite:///artifacts/tracking.db","--host","0.0.0.0","--port","5001"]
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ${PWD}/artifacts/mlruns:${PWD}/artifacts/mlruns:ro
+    ports: ["127.0.0.1:5001:5001"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health',timeout=4)"]

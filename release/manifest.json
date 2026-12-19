@@ -1,0 +1,15 @@
+{
+  "version": "20261126T132602Z-fcf1f7",
+  "sha256": "57ec3cde0bd5d91bb6cb4f97fea5ef7c0da707bd2a629b3e3a9062ef678511aa",
+  "edges": [
+    0.2,
+    0.5,
+    0.75
+  ],
+  "bands": [
+    "Low",
+    "Moderate",
+    "High",
+    "Very high"
+  ]
+}

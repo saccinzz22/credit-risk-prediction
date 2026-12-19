@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+export UV_CACHE_DIR="${UV_CACHE_DIR:-.uv-cache}"
+export MPLCONFIGDIR="${MPLCONFIGDIR:-$PWD/artifacts/matplotlib}"
+export NUMBA_CACHE_DIR="${NUMBA_CACHE_DIR:-$PWD/artifacts/numba}"
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-2}"
+export VECLIB_MAXIMUM_THREADS="${VECLIB_MAXIMUM_THREADS:-2}"
+if [ "$(uname -s)" = Darwin ]; then
+    omp="$PWD/.venv/lib/python3.12/site-packages/sklearn/.dylibs"
+    export DYLD_FALLBACK_LIBRARY_PATH="$omp${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+fi
+# A macOS /bin/sh console-script trampoline drops DYLD variables in paths with spaces.
+case "$1" in
+    credit-risk) shift; set -- python -m credit_risk.cli "$@" ;;
+    mlflow|uvicorn|streamlit|pytest) module=$1; shift; set -- python -m "$module" "$@" ;;
+esac
+exec uv run --frozen "$@"

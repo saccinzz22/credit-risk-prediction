@@ -1,0 +1,16 @@
+.git
+.venv
+.uv-cache
+.pytest_cache
+.ruff_cache
+data
+artifacts
+mlruns
+**/__pycache__
+.env
+
+web/node_modules/
+web/.next/
+web/out/
+.env.*
+PROJECT_STATUS.md
