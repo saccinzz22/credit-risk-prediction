@@ -1,8 +1,8 @@
 # Credit Risk Intelligence
 
-[Live app](https://credit-risk-prediction-s22.onrender.com) · [API reference](https://credit-risk-prediction-s22.onrender.com/docs) · [Health](https://credit-risk-prediction-s22.onrender.com/health)
+**[Live app](https://credit-risk-prediction-s22.vercel.app)** · [Render mirror](https://credit-risk-prediction-s22.onrender.com) · [API reference](https://credit-risk-prediction-s22.onrender.com/docs) · [Health](https://credit-risk-prediction-s22.onrender.com/health)
 
-The free service sleeps when idle. Allow about a minute for the first request.
+The Vercel dashboard loads independently. The first calculation or search after inactivity can take 60–90 seconds while the free Render API wakes up.
 
 **Explainable default prediction and risk assessment on a historical Taiwanese card portfolio.** This project traces a probability estimate from an immutable UCI workbook through CPU experiments, model selection, a versioned release and a live prediction API.
 
